@@ -6,5 +6,5 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   plugins: [solid(), tailwindcss()],
   resolve: { alias: { "~": path.resolve(import.meta.dirname, "./src") } },
-  server: { port: 5174, strictPort: true },
+  server: { port: 5173, strictPort: true },
 });

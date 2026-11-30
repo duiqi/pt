@@ -1,0 +1,10 @@
+{
+  "mirror": "https://raw.githubusercontent.com/PuppiizSunniiz/Arknight-Images/main",
+  "fallback": "https://raw.githubusercontent.com/Aceship/Arknight-Images/main",
+  "ui": [
+    "ui/elite/0.png",
+    "ui/elite/1.png",
+    "ui/elite/2.png",
+    "avg/backgrounds/bg_rhodescom.png"
+  ]
+}
