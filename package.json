@@ -10,9 +10,11 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "prepare": "git config core.hooksPath .githooks",
+    "test:unit": "node --test tests/unit/*.test.ts",
     "data": "node data/pipeline.mjs",
     "data:fetch": "node data/gamedata/fetch.mjs",
     "data:extract": "node data/gamedata/extract.mjs",
+    "data:names": "node data/names/wiki.mjs",
     "data:images": "node data/images/fetch.mjs",
     "data:heads": "node data/images/heads.mjs"
   },

@@ -15,21 +15,23 @@ would be inconvenient.
 
 ## what does what
 
-| folder      | writes                                         | into                     |
-| ----------- | ---------------------------------------------- | ------------------------ |
-| `gamedata/` | ea. op's info doc as a json                    | `public/data/operators/` |
-| `release/`  | "recovered" release dates from prts.wiki (lol) | `release/release.json`   |
-| `images/`   | what it sounds like. game art.                 | `public/img/`            |
-| `images/`   | where the head is, for portrait framing        | `public/data/heads.json` |
+| folder      | writes                                         | into                                 |
+| ----------- | ---------------------------------------------- | ------------------------------------ |
+| `gamedata/` | ea. op's info doc as a json                    | `public/data/operators/`             |
+| `release/`  | "recovered" release dates from prts.wiki (lol) | `release/release.json`               |
+| `images/`   | what it sounds like. game art.                 | `public/img/`                        |
+| `images/`   | where the head is, for portrait framing        | `public/data/heads.json`             |
+| `names/`    | what else people call an op, from the wiki     | `public/data/operators/aliases.json` |
 
-| command                         | writes                   | from                      |
-| ------------------------------- | ------------------------ | ------------------------- |
-| `npm run data`                  | the four below, in order | `data/pipeline.mjs`       |
-| `npm run data:fetch`            | `data/.cache/gamedata/`  | the pinned dump           |
-| `npm run data:extract`          | `public/data/operators/` | the cache, `release.json` |
-| `npm run data:images`           | `public/img/`            | the mirrors, per op. json |
-| `npm run data:heads`            | `public/data/heads.json` | the paintings and avatars |
-| `node data/release/release.mjs` | `release/release.json`   | two wiki pages, cached    |
+| command                         | writes                   | from                                   |
+| ------------------------------- | ------------------------ | -------------------------------------- |
+| `npm run data`                  | the four below, in order | `data/pipeline.mjs`                    |
+| `npm run data:fetch`            | `data/.cache/gamedata/`  | the pinned dump                        |
+| `npm run data:extract`          | `public/data/operators/` | the cache, `release.json`, `wiki.json` |
+| `npm run data:images`           | `public/img/`            | the mirrors, per op. json              |
+| `npm run data:heads`            | `public/data/heads.json` | the paintings and avatars              |
+| `node data/release/release.mjs` | `release/release.json`   | two wiki pages, cached                 |
+| `npm run data:names`            | `names/wiki.json`        | the wiki, pinned by commit             |
 
 > [!TIP]
 >

@@ -1,9 +1,11 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { slug } from "../../src/data/slug.ts";
+import { deriveAliases } from "../../src/data/alias.ts";
 
 const CACHE = path.join(import.meta.dirname, "../.cache/gamedata");
 const OUT = path.join(import.meta.dirname, "../../public/data/operators");
+const NAMES = path.join(import.meta.dirname, "../names");
 const LMD = "4001";
 const FIRST_POTENTIAL_RANK = 2;
 
@@ -618,3 +620,49 @@ await writeFile(
   JSON.stringify(index, null, 1) + "\n",
 );
 console.log(`index.json (${Object.keys(index).length} operators)`);
+
+const wiki = JSON.parse(await readFile(path.join(NAMES, "wiki.json"), "utf8"));
+const byName = Object.fromEntries(
+  Object.entries(index).map(([s, { name }]) => [name, s]),
+);
+const forms = {};
+for (const [s, { name }] of Object.entries(index)) {
+  const original = wiki.alternates[name];
+  if (original === undefined) continue;
+  if (!Object.hasOwn(byName, original)) {
+    console.warn(
+      `wiki: "${name}" is paired with "${original}", not an operator`,
+    );
+    continue;
+  }
+  (forms[byName[original]] ??= []).push(s);
+}
+for (const [name, original] of Object.entries(wiki.alternates))
+  if (!Object.hasOwn(byName, name))
+    console.warn(`wiki: "${name}" (of ${original}) is not in the roster yet`);
+const paired = new Set(Object.values(forms).flat());
+for (const [s, { id }] of Object.entries(index))
+  if (/^char_10\d\d_/.test(id) && !paired.has(s))
+    console.warn(`wiki: ${id} ${s} looks like an alternate it has not paired`);
+for (const [alias, name] of Object.entries(wiki.redirects))
+  if (!Object.hasOwn(byName, name))
+    console.warn(`wiki: "${alias}" redirects to "${name}", not an operator`);
+const named = [
+  ...Object.entries(index).map(([s, { name }]) => ({
+    alias: name.normalize("NFKD"),
+    slug: s,
+    source: "name",
+  })),
+  ...Object.entries(wiki.redirects)
+    .filter(([, name]) => Object.hasOwn(byName, name))
+    .map(([alias, name]) => ({ alias, slug: byName[name], source: "wiki" })),
+];
+const { aliases, errors } = deriveAliases(Object.keys(index), forms, named);
+if (errors.length) throw new Error(`aliases:\n  ${errors.join("\n  ")}`);
+await writeFile(
+  path.join(OUT, "aliases.json"),
+  JSON.stringify(aliases, null, 1) + "\n",
+);
+console.log(
+  `aliases.json (${Object.keys(aliases).length} aliases, ${paired.size} alternate forms)`,
+);
